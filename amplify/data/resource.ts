@@ -57,7 +57,7 @@ export const schema = a.schema({
       buttonTextAfterClick: a.string(),
     })
   })
-    .authorization((allow) => [allow.owner(), allow.authenticated()]),
+    .authorization((allow) => [allow.owner()]),
 
   HeaderEntry: a.customType({
     key: a.string(),
@@ -86,7 +86,7 @@ export const schema = a.schema({
     name: a.string(),
     messages: a.hasMany("ChatMessage", "chatSessionId"),
   })
-    .authorization((allow) => [allow.owner(), allow.authenticated()]),
+    .authorization((allow) => [allow.owner()]),
 
   ChatMessage: a
     .model({
